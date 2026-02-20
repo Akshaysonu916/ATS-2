@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Dashboard | Hirenix</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Toastify CSS & JS -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-gray-900 m-0 p-0">
+  
+  <!-- Navbar include -->
+  {% block content %}
+  {% include 'navbar.html' %}
+
+  <!-- Main Dashboard Content -->
+  <div class="flex flex-col justify-center items-center px-4 py-20 min-h-screen bg-blue-50">
+    
+    <h1 class="text-4xl font-semibold text-blue-700 mb-2 drop-shadow-sm text-center">
+      Welcome, {{ user.username }} 👋
+    </h1>
+    
+    <p class="text-lg text-gray-600 mb-8 text-center">
+      You are logged in as a candidate.
+    </p>
+
+    <div class="max-w-3xl text-center mb-10 space-y-4">
+      <p class="text-base text-gray-700 leading-relaxed">
+        At <strong class="text-blue-600">Hirenix</strong>, we believe that a job is more than a position — it's a pathway to purpose.
+        Our mission is to empower individuals by connecting them with opportunities that match their skills,
+        aspirations, and dreams.
+      </p>
+      <p class="text-base text-gray-700 leading-relaxed">
+        Employment provides not just income but identity, stability, and a sense of achievement.
+        Our recruitment system helps candidates find meaningful roles that shape their future and impact the world.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-4 justify-center">
+      <a href="#" 
+         class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition duration-300">
+        🔍 View Jobs
+      </a>
+      <a href="#" 
+         class="bg-white border border-blue-600 text-blue-600 hover:bg-blue-50 font-semibold py-3 px-6 rounded-lg shadow-md transition duration-300">
+        📄 My Applications
+      </a>
+    </div>
+  </div>
+  {% endblock %}
+</body>
+</html>

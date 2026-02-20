@@ -1,0 +1,22 @@
+{% extends "home.html" %}
+{% block content %}
+{% include "navbar.html" %}
+
+<div class="max-w-4xl mx-auto py-10">
+  <h2 class="text-2xl font-bold mb-6 text-blue-900">Feedbacks for {{ application.applicant.full_name }}</h2>
+
+  {% if feedbacks %}
+    <ul class="space-y-4">
+      {% for fb in feedbacks %}
+        <li class="p-4 border rounded shadow-sm bg-gray-50">
+          <p><strong>Employee:</strong> {{ fb.employee.full_name }}</p>
+          <p><strong>Submitted At:</strong> {{ fb.submitted_at|date:"d M Y H:i" }}</p>
+          <p class="mt-2">{{ fb.content }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-gray-500 text-center">No feedback submitted yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

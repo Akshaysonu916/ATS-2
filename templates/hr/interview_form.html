@@ -1,0 +1,101 @@
+{% extends 'home.html' %}
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-white py-8 px-4">
+  <div class="max-w-2xl mx-auto">
+    <!-- Header Card -->
+    <div class="bg-white rounded-xl shadow-lg border border-blue-100 p-6 mb-6 transform hover:shadow-xl transition-all duration-300">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-3xl font-bold text-blue-800 mb-2">
+            {% if edit %}Edit Interview{% else %}Schedule Interview{% endif %}
+          </h2>
+          <p class="text-blue-600">
+            {% if edit %}Update the interview details below{% else %}Fill in the details to schedule a new interview{% endif %}
+          </p>
+        </div>
+        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+          <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="bg-white rounded-xl shadow-lg border border-blue-100 overflow-hidden">
+      <div class="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4">
+        <h3 class="text-white text-lg font-semibold">
+          Interview Details
+        </h3>
+      </div>
+      
+      <form method="post" class="p-6 space-y-6">
+        {% csrf_token %}
+        
+        <!-- Form Fields Styling -->
+        <div class="space-y-4">
+          {% for field in form %}
+          <div class="space-y-2">
+            <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-blue-900">
+              {{ field.label }}
+            </label>
+            <div class="relative">
+              {{ field }}
+              <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                {% if field.field.required %}
+                <span class="text-red-500">*</span>
+                {% endif %}
+              </div>
+            </div>
+            {% if field.help_text %}
+            <p class="text-sm text-blue-600">{{ field.help_text }}</p>
+            {% endif %}
+            {% if field.errors %}
+            <div class="text-red-500 text-sm">
+              {{ field.errors }}
+            </div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Submit Button -->
+        <div class="flex justify-end pt-4">
+          <button type="submit" class="group relative px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-300 hover:from-blue-700 hover:to-blue-800">
+            <span class="flex items-center">
+              {% if edit %}
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                Update Interview
+              {% else %}
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                </svg>
+                Schedule Interview
+              {% endif %}
+            </span>
+            <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 rounded-xl transition-opacity duration-300"></div>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Custom styling for form inputs to match the blue theme */
+  input, select, textarea {
+    @apply w-full px-4 py-3 border border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 bg-blue-50/30;
+  }
+  
+  input:focus, select:focus, textarea:focus {
+    @apply bg-white shadow-sm;
+  }
+  
+  /* Style the form errors */
+  .errorlist {
+    @apply list-none p-2 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm;
+  }
+</style>
+{% endblock %}

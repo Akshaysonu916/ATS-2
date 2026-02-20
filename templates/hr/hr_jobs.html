@@ -1,0 +1,80 @@
+{% extends "home.html" %}
+{% block content %}
+{% include "navbar.html" %}
+
+<div class="max-w-6xl mx-auto py-10">
+  <h1 class="text-3xl font-bold mb-6 text-blue-900">Assigned Jobs</h1>
+
+  <!-- Search Bar -->
+  <form method="GET" class="mb-6 flex gap-3">
+    <input type="text" name="q" placeholder="Search jobs..." 
+           value="{{ request.GET.q }}" 
+           class="flex-1 p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+    <button type="submit" class="px-4 py-3 bg-blue-700 text-white rounded-lg hover:bg-blue-800">Search</button>
+  </form>
+
+  {% if jobs %}
+    <div class="grid gap-6">
+      {% for job in jobs %}
+        <div class="bg-white shadow-md rounded-lg p-6 border border-gray-200">
+          <div class="flex justify-between items-center">
+            <div>
+              <h2 class="text-xl font-semibold text-gray-800">{{ job.title }}</h2>
+              <p class="text-gray-600">{{ job.location }}</p>
+              <p class="text-gray-500">Applicants: {{ job.applications.count }}</p>
+            </div>
+            <!-- Status Badge -->
+            <span class="px-3 py-1 rounded-full text-sm font-semibold
+                        {% if job.is_open %}bg-green-100 text-green-800{% else %}bg-red-100 text-red-800{% endif %}">
+              {% if job.is_open %}Open{% else %}Closed{% endif %}
+            </span>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="mt-4 flex gap-3">
+            <a href="{% url 'hr_applications_by_job' job.id %}" 
+               class="px-4 py-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800">
+              View Applicants
+            </a>
+            {% comment %} <a href="{% url 'edit_job' job.id %}" 
+               class="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600">
+              Edit Job
+            </a> {% endcomment %}
+            <!-- Close Job via AJAX -->
+            <button class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 close-job-btn" 
+                    data-job-id="{{ job.id }}">
+              Close Job
+            </button>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-gray-500 text-center">No jobs assigned yet.</p>
+  {% endif %}
+</div>
+
+<!-- AJAX Script to close job -->
+<script>
+document.querySelectorAll('.close-job-btn').forEach(button => {
+    button.addEventListener('click', () => {
+        const jobId = button.dataset.jobId;
+        fetch(`/hr/jobs/${jobId}/close/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}',
+            },
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.success){
+                button.closest('div.border').querySelector('span').textContent = 'Closed';
+                button.closest('div.border').querySelector('span').className = 'px-3 py-1 rounded-full text-sm font-semibold bg-red-100 text-red-800';
+                button.remove();
+            }
+        });
+    });
+});
+</script>
+
+{% endblock %}

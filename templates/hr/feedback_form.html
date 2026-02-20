@@ -1,0 +1,15 @@
+{% extends "home.html" %}
+{% block content %}
+{% include "navbar.html" %}
+
+<div class="max-w-xl mx-auto py-10">
+  <h2 class="text-2xl font-bold mb-4 text-blue-900">Feedback for Interview: {{ interview.job.title }}</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+    <textarea name="content" rows="6" placeholder="Write your feedback..." class="w-full border rounded p-2"></textarea>
+    <button type="submit" class="mt-4 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">Submit Feedback</button>
+    <a href="{% url 'employee_interviews' %}" class="mt-4 inline-block px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600">Cancel</a>
+  </form>
+</div>
+{% endblock %}

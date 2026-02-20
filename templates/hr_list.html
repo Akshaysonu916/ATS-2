@@ -1,0 +1,89 @@
+{% extends "home.html" %}
+{% load static %}
+{% block content %}
+{% include "navbar.html" %}
+
+<div class="max-w-5xl mx-auto mt-10 bg-white rounded-xl shadow-lg border border-gray-200 p-6">
+
+  <h2 class="text-2xl font-bold text-blue-900 mb-6">HR List</h2>
+
+  {% if hrs %}
+  <div class="overflow-x-auto">
+    <table class="w-full border-collapse rounded-lg overflow-hidden text-sm">
+      <thead>
+        <tr class="bg-blue-800 text-white text-left">
+          <th class="p-3">Profile</th>
+          <th class="p-3">Name</th>
+          <th class="p-3">Email</th>
+          <th class="p-3">Department</th>
+          <th class="p-3 text-center">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for hr in hrs %}
+        <tr class="border-b hover:bg-blue-50 transition">
+
+          <!-- Profile -->
+          <td class="p-3">
+            {% if hr.profile_picture %}
+              <img src="{{ hr.profile_picture.url }}" alt="HR"
+                   class="w-10 h-10 rounded-full object-cover">
+            {% else %}
+              <img src="{% static 'images/default-avatar.png' %}"
+                   class="w-10 h-10 rounded-full object-cover">
+            {% endif %}
+          </td>
+
+          <!-- Name -->
+          <td class="p-3 font-medium text-gray-800">
+            {{ hr.user.username }}
+          </td>
+
+          <!-- Email -->
+          <td class="p-3 text-gray-600">
+            {{ hr.user.email }}
+          </td>
+
+          <!-- Department Dropdown -->
+          <td class="p-3">
+            <form method="post"
+                  action="{% url 'assign_hr_department' hr.id %}"
+                  class="flex items-center gap-2">
+              {% csrf_token %}
+
+              <select name="department"
+                      class="border border-gray-300 rounded-md px-2 py-1
+                             focus:outline-none focus:ring-1 focus:ring-blue-500">
+                <option value="">Not Assigned</option>
+                {% for value, label in hr.HR_DEPARTMENTS %}
+                  <option value="{{ value }}"
+                    {% if hr.hr_department == value %}selected{% endif %}>
+                    {{ label }}
+                  </option>
+                {% endfor %}
+              </select>
+          </td>
+
+          <!-- Update Button -->
+          <td class="p-3 text-center">
+              <button type="submit"
+                      class="bg-blue-600 hover:bg-blue-700
+                             text-white px-3 py-1 rounded-md text-sm">
+                Update
+              </button>
+            </form>
+          </td>
+
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-gray-600">No HRs found for your company.</p>
+  {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add HR | Hirenix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Style all form inputs */
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db; /* visible border */
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 1px #2563eb;
+        }
+
+        /* Hide help text by default */
+        .helptext {
+            display: none;
+        }
+
+        /* Error text styling */
+        .errorlist {
+            margin-top: 4px;
+            color: #dc2626;
+            font-size: 0.875rem;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        /* Show help text ONLY when field has errors */
+        .field-error .helptext {
+            display: block;
+            color: #6b7280;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        label {
+            font-size: 0.9rem;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+    <div class="bg-white w-full max-w-md rounded-lg shadow-sm p-8">
+
+        <!-- Heading -->
+        <h2 class="text-2xl font-semibold text-center text-gray-800 mb-6">
+            Register New HR
+        </h2>
+
+        <!-- Form -->
+        <form method="POST" novalidate>
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="{% if field.errors %}field-error{% endif %}">
+                    {{ field.label_tag }}
+                    {{ field }}
+
+                    <!-- Error messages -->
+                    {{ field.errors }}
+
+                    <!-- Help text (hidden unless error exists) -->
+                    {% if field.help_text %}
+                        <span class="helptext">{{ field.help_text }}</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <!-- Submit Button -->
+            <button 
+                type="submit"
+                class="w-full mt-4 bg-blue-600 text-white py-2.5 rounded-md font-medium
+                       hover:bg-blue-700 transition duration-200">
+                Create HR Account
+            </button>
+        </form>
+
+    </div>
+
+</body>
+</html>
